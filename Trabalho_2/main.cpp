@@ -175,8 +175,14 @@ int main(){
             for(int j = 0; j<t.n; j++) if(j != i) soma += fabs(t.A[i][j]);
             if(fabs(t.A[i][i]) <= soma) dominante = false;
         }
-        if(!dominante){
-            cout << "Aviso: A não é estritamente diagonal dominante, a convergência não é garantida.\n\n";
+        if((metodo == 1 or metodo == 3) && !dominante){
+            cout << "Aviso (Jacobi): o critério das linhas não é satisfeito, a convergência não é garantida.\n\n";
+        }
+        if(metodo == 2 or metodo == 3){
+            double beta = beta_sassenfeld(t.A);
+            cout << "Sassenfeld: beta = " << beta << endl;
+            if(beta < 1) cout << "A convergência do Gauss-Seidel é garantida.\n\n"; 
+            else cout << "Aviso (Seidel): critério não satisfeito, a convergência não é garantida.\n\n";
         }
 
         testes.push_back(t);
