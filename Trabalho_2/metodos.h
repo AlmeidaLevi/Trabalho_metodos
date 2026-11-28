@@ -29,6 +29,21 @@ vector<double> matrix_mul(const vector<vector<double>>& A, const vector<double>&
     return result;
 }
 
+double beta_sassenfeld(const vector<vector<double>>& A){
+    int n = A.size();
+    vector<double> beta(n, 1.0);
+    double maior = 0;
+    for(int i = 0; i < n; i++){
+        double soma = 0;
+        for(j = 0; j < n; j++){
+            if(j != i) soma += my_abs(A[i][j]) * beta[j];        
+        }
+        beta[i] = soma/my_abs(A[i][i])
+        if(beta[i] > maior) maior = beta[i];
+    }
+    return maior;   
+}
+
 vector<double> gauss_jacobi(const vector<vector<double>>& A, const vector<double>& b, int n,
                             double e) {
     vector<double> last_x(n, 0);
